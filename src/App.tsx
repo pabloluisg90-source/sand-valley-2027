@@ -42,9 +42,9 @@ const SandValleyDashboard = () => {
 
         <div className="flex items-center gap-8">
           <div className="hidden md:flex items-center gap-6 text-[10px] uppercase tracking-[0.2em] font-bold">
-            <a href="#" className="hover:text-[#E5D5B0] transition-colors">The Plan</a>
-            <a href="#" className="hover:text-[#E5D5B0] transition-colors">The Tracks</a>
-            <a href="#" className="hover:text-[#E5D5B0] transition-colors">The Crew</a>
+            <a href="https://www.notion.so/pabloluisg90/Sand-Valley-2027-19a5e16c9def807f8bb0fc8880ebb3a3" target="_blank" rel="noopener noreferrer" className="hover:text-[#E5D5B0] transition-colors">The Plan</a>
+            <a href="#rotation" className="hover:text-[#E5D5B0] transition-colors">The Tracks</a>
+            <a href="#leaderboard" className="hover:text-[#E5D5B0] transition-colors">The Crew</a>
           </div>
           <div className="flex items-center gap-4 border-l border-[#E5D5B0]/20 pl-8">
             <div className="text-right hidden sm:block">
@@ -111,7 +111,7 @@ const SandValleyDashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           
           {/* Card: Itinerary */}
-          <DashboardCard icon="🧭" title="Itinerary" tag="8 Days / 7 Nights" linkText="Full Itinerary">
+          <DashboardCard id="itinerary" icon="🧭" title="Itinerary" tag="8 Days / 7 Nights" linkText="Full Itinerary" href="https://www.notion.so/pabloluisg90/Sand-Valley-2027-19a5e16c9def807f8bb0fc8880ebb3a3">
             <ul className="space-y-5">
               <li className="flex gap-4 items-center">
                 <span className="text-[10px] font-bold text-[#E5D5B0] w-12 border-r border-[#E5D5B0]/20">DAY 01</span>
@@ -129,7 +129,7 @@ const SandValleyDashboard = () => {
           </DashboardCard>
 
           {/* Card: Courses */}
-          <DashboardCard icon="🗺️" title="The Rotation" tag="4 Tracks" linkText="Course Notes" bgImage="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&q=80&w=800">
+          <DashboardCard id="rotation" icon="🗺️" title="The Rotation" tag="4 Tracks" linkText="Course Notes" bgImage="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&q=80&w=800" href="https://sandvalley.com/golf">
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <p className="text-sm font-medium">Sand Valley</p>
@@ -151,7 +151,7 @@ const SandValleyDashboard = () => {
           </DashboardCard>
 
           {/* Card: Wallet */}
-          <DashboardCard icon="💎" title="Trip Ledger" tag="In Good Standing" linkText="Receipts">
+          <DashboardCard icon="💎" title="Trip Ledger" tag="In Good Standing" linkText="Receipts" href="https://www.notion.so/pabloluisg90/Sand-Valley-2027-19a5e16c9def807f8bb0fc8880ebb3a3">
             <p className="text-4xl font-serif bg-gradient-to-r from-[#F5F5DC] to-[#E5D5B0] bg-clip-text text-transparent mb-6 tabular-nums">$14,250.00</p>
             <div className="w-full bg-[#E5D5B0]/10 h-1.5 rounded-full mb-6">
               <div className="bg-[#E5D5B0] h-full rounded-full transition-all duration-1000" style={{ width: '100%' }}></div>
@@ -169,7 +169,7 @@ const SandValleyDashboard = () => {
           </DashboardCard>
 
           {/* Card: Standings */}
-          <DashboardCard icon="📜" title="Leaderboard" tag="Active Match" linkText="Full Rankings">
+          <DashboardCard id="leaderboard" icon="📜" title="Leaderboard" tag="Active Match" linkText="Full Rankings" href="https://www.squabbel.com/">
             <div className="space-y-3">
               {[
                 { name: "Pablo Gross", hc: "+0.8", rank: "01" },
@@ -253,8 +253,8 @@ const SandValleyDashboard = () => {
   );
 };
 
-const DashboardCard = ({ icon, title, tag, linkText, children, bgImage }: { icon: any, title: any, tag: any, linkText: any, children: any, bgImage?: string }) => (
-  <a href="#" className="group block relative bg-[#1A251C] p-10 rounded-[2.5rem] border border-[#E5D5B0]/10 overflow-hidden transition-all hover:bg-[#233125] hover:-translate-y-2 hover:shadow-2xl">
+const DashboardCard = ({ icon, title, tag, linkText, children, bgImage, href, id }: { icon: any, title: any, tag: any, linkText: any, children: any, bgImage?: string, href?: string, id?: string }) => (
+  <a id={id} href={href || "#"} target={href?.startsWith('http') ? "_blank" : undefined} rel={href?.startsWith('http') ? "noopener noreferrer" : undefined} className="group block relative bg-[#1A251C] p-10 rounded-[2.5rem] border border-[#E5D5B0]/10 overflow-hidden transition-all hover:bg-[#233125] hover:-translate-y-2 hover:shadow-2xl">
     {bgImage && (
       <div className="absolute inset-0 bg-cover bg-center opacity-5 group-hover:opacity-10 transition-opacity duration-700" style={{ backgroundImage: `url('${bgImage}')` }} />
     )}
